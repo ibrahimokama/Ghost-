@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>GHOST TRADER MOBILE</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2a;--line:#25344b;--gold:#e7bd63;--muted:#91a0b8;--green:#35d39a;--red:#ff657a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#18243a 0,#080d18 52%);color:#f4f7fc;font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:680px;margin:auto;padding:20px 0 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:1.6px}.brand span{color:var(--gold)}.pill{border:1px solid #705d36;color:var(--gold);border-radius:99px;padding:6px 10px;font-size:11px}
+h1{font-size:25px;margin:25px 0 4px} .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.card{background:linear-gradient(145deg,#152137,#0f1726);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 28px #0003}
+.label{font-size:11px;color:var(--muted);letter-spacing:1px}.value{font-size:30px;font-weight:800;margin-top:5px}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.broker{display:flex;justify-content:space-between;align-items:center}.status{font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#65748b;margin-right:6px}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;font-weight:750;cursor:pointer}button:disabled{opacity:.45}.primary{background:var(--gold);color:#17130b;width:100%}.secondary{background:#1b2940;color:#eaf0fa;border:1px solid #34445e}.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}.switch{width:52px;height:30px;border-radius:99px;background:#35445b;padding:3px;transition:.2s}.switch:after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:white;transition:.2s}.switch.on{background:#168b67}.switch.on:after{transform:translateX(22px)}
+select{width:100%;padding:12px;background:#0b1321;color:white;border:1px solid var(--line);border-radius:10px;margin-top:7px}
+.notice{font-size:12px;line-height:1.55;color:#c5d0e1;background:#1b2638;border-left:3px solid var(--gold);padding:12px;border-radius:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #243149}.row:last-child{border:0}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#718099;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">GHOST <span>TRADER</span></div><div class="pill">MOBILE • DEMO UI</div></div>
+<h1>XAUUSD Control Center</h1><p class="sub">One dashboard for Exness MT5 and Deriv MT5</p>
+<div class="grid">
+ <section class="card"><div class="label">ACCOUNT PROFIT / LOSS</div><div class="value" id="pnl">$0.00</div><div class="small">Demo preview — not broker data</div></section>
+ <section class="card"><div class="label">OPEN POSITIONS</div><div class="value" id="positions">0</div><div class="small">No live account connection</div></section>
+</div>
+<section class="card">
+ <div class="label">BROKER SELECTOR</div>
+ <select id="broker"><option>Exness MT5</option><option>Deriv MT5</option></select>
+ <div class="row broker"><div><b>Exness</b><div class="status"><span class="dot"></span>Not connected</div></div><span class="small">MT5</span></div>
+ <div class="row broker"><div><b>Deriv</b><div class="status"><span class="dot"></span>Not connected</div></div><span class="small">MT5</span></div>
+</section>
+<section class="card">
+ <div class="toggle"><div><b>Automatic trading</b><div class="small" id="modeText">OFF • Demo interface only</div></div><button class="switch" id="toggle" aria-label="Toggle automatic trading"></button></div>
+ <p class="notice" style="margin-bottom:0">This switch is a visual demo only. It does not send orders to a broker. Live trading will remain disabled until a secure MT5 execution service and risk controls are installed and tested.</p>
+</section>
+<section class="card">
+ <div class="label">TRADING SETTINGS • PREVIEW</div>
+ <div class="row"><span>Symbol</span><b>XAUUSD</b></div>
+ <div class="row"><span>Timeframe</span><b>M1</b></div>
+ <div class="row"><span>Execution</span><b>Automatic (planned)</b></div>
+ <div class="row"><span>Stop Loss / Take Profit</span><b>Required</b></div>
+ <div class="row"><span>Trailing Stop</span><b>Planned</b></div>
+</section>
+<section class="card">
+ <div class="label">SAFE TEST AREA</div>
+ <p class="small">Preview a sample signal without placing a trade.</p>
+ <button class="primary" id="signal">Generate demo signal</button>
+ <div id="signalOut" class="small" style="margin-top:12px">No demo signal yet.</div>
+</section>
+<div class="notice">Security: Never enter your MT5 password, investor password, or broker credentials into an unverified website or this demo dashboard.</div>
+<footer>GHOST TRADER MOBILE • Starter build • Not connected to any broker</footer>
+</main>
+<script>
+const toggle=document.getElementById('toggle'),mode=document.getElementById('modeText');
+toggle.addEventListener('click',()=>{const on=toggle.classList.toggle('on');mode.textContent=on?'DEMO PREVIEW ON • No orders sent':'OFF • Demo interface only';});
+document.getElementById('signal').addEventListener('click',()=>{const buy=Math.random()>.5;document.getElementById('signalOut').textContent='DEMO ONLY: '+(buy?'BUY':'SELL')+' XAUUSD • No order was placed.';});
+</script></body></html>
